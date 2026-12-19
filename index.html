@@ -46,6 +46,23 @@
     border: 2px solid var(--accent); border-radius: 3px; }
   a { color: var(--accent); }
   footer { max-width: 860px; margin: 0 auto; padding: 0 16px 36px; color: var(--muted); font-size: .85rem; }
+  .hero { display:block; width:100%; height:auto; border-radius:10px; margin:0 0 14px; }
+  .rooms { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:8px 0 10px; }
+  .room { border:1px solid var(--line); border-radius:10px; overflow:hidden; background:#fff; }
+  .room svg { display:block; width:100%; height:auto; }
+  .room .body { padding:10px 12px 12px; }
+  .room h3 { margin:0 0 6px; font-size:1rem; color:var(--accent); }
+  .who { display:flex; gap:6px; flex-wrap:wrap; margin:0 0 6px; }
+  .who span { background:var(--accent); color:#fff; border-radius:999px; padding:3px 11px; font-weight:600; font-size:.9rem; }
+  .room p { margin:0; color:var(--muted); font-size:.86rem; }
+  @media (max-width: 560px) { .rooms { grid-template-columns:1fr; } }
+  .cform { margin-top:8px; }
+  .cform summary { cursor:pointer; color:var(--accent); font-weight:600; font-size:.92rem; }
+  .cform select, .cform textarea { width:100%; font:inherit; padding:8px 10px; border:1px solid var(--line); border-radius:8px; margin-top:8px; background:#fff; color:var(--ink); }
+  .cform textarea { min-height:80px; resize:vertical; }
+  .cform button { margin-top:8px; border:0; background:var(--accent); color:#fff; padding:9px 14px; border-radius:8px; font:inherit; font-weight:600; cursor:pointer; }
+  .cform .status { color:var(--muted); font-size:.88rem; margin:6px 0 0; }
+  @media print { .cform { display:none; } }
   @media (max-width: 560px) { .day { grid-template-columns: 1fr; } h1 { font-size: 1.35rem; } }
   @media print { nav { display: none; } body { background: #fff; } section { break-inside: avoid; } }
 </style>
@@ -58,21 +75,54 @@
   </div>
 </header>
 <nav aria-label="Sections"><div class="wrap">
-  <a href="#summary">Summary</a><a href="#daily">Daily plan</a><a href="#lightning">Lightning Lane</a><a href="#hotel">Hotel</a><a href="#tickets">Tickets</a><a href="#open">Open items</a><a href="dining.html">Dining</a><a href="rides.html">BW rides</a>
+  <a href="dining.html"><b>Dining vote</b></a><a href="rides.html"><b>BW rides</b></a><a href="#summary">Summary</a><a href="#daily">Daily plan</a><a href="#lightning">Lightning Lane</a><a href="#hotel">Hotel</a><a href="#tickets">Tickets</a><a href="#open">Open items</a>
 </div></nav>
 <main>
 
 <section id="summary">
   <h2>Trip summary</h2>
+  <svg class="hero" viewBox="0 0 860 240" role="img" aria-label="Illustration of a lighthouse, a sailboat and a lakeside hotel at sunset">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f4e79"/><stop offset=".6" stop-color="#e9a86b"/><stop offset="1" stop-color="#f6d9a8"/></linearGradient>
+      <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f6f9f"/><stop offset="1" stop-color="#173b5c"/></linearGradient>
+    </defs>
+    <rect width="860" height="240" fill="url(#sky)"/>
+    <circle cx="610" cy="150" r="34" fill="#fbe7b5" opacity=".95"/>
+    <g fill="#fff" opacity=".85"><circle cx="90" cy="34" r="1.6"/><circle cx="210" cy="22" r="1.3"/><circle cx="330" cy="48" r="1.4"/><circle cx="470" cy="26" r="1.5"/><circle cx="700" cy="30" r="1.3"/><circle cx="790" cy="56" r="1.5"/></g>
+    <!-- hotel -->
+    <g>
+      <rect x="250" y="112" width="330" height="58" fill="#8fa3b5"/>
+      <polygon points="240,112 590,112 560,92 270,92" fill="#5d7387"/>
+      <rect x="385" y="74" width="60" height="38" fill="#8fa3b5"/><polygon points="378,74 452,74 415,52" fill="#5d7387"/>
+      <rect x="413" y="38" width="4" height="16" fill="#5d7387"/><polygon points="417,38 432,43 417,48" fill="#c0392b"/>
+      <g fill="#fbe7b5"><rect x="266" y="122" width="12" height="14"/><rect x="292" y="122" width="12" height="14"/><rect x="318" y="122" width="12" height="14"/><rect x="344" y="122" width="12" height="14"/><rect x="370" y="122" width="12" height="14"/><rect x="448" y="122" width="12" height="14"/><rect x="474" y="122" width="12" height="14"/><rect x="500" y="122" width="12" height="14"/><rect x="526" y="122" width="12" height="14"/><rect x="552" y="122" width="12" height="14"/><rect x="266" y="146" width="12" height="14"/><rect x="292" y="146" width="12" height="14"/><rect x="318" y="146" width="12" height="14"/><rect x="344" y="146" width="12" height="14"/><rect x="370" y="146" width="12" height="14"/><rect x="448" y="146" width="12" height="14"/><rect x="474" y="146" width="12" height="14"/><rect x="500" y="146" width="12" height="14"/><rect x="526" y="146" width="12" height="14"/><rect x="552" y="146" width="12" height="14"/><rect x="407" y="84" width="16" height="16"/></g>
+      <rect x="403" y="138" width="24" height="32" fill="#5d7387"/>
+    </g>
+    <!-- lighthouse -->
+    <g>
+      <polygon points="118,170 162,170 154,70 126,70" fill="#f4f1ea"/>
+      <polygon points="123,104 157,104 156,88 124,88" fill="#c0392b"/><polygon points="120,140 160,140 159,124 121,124" fill="#c0392b"/>
+      <rect x="122" y="56" width="36" height="14" fill="#173b5c"/><rect x="130" y="58" width="20" height="10" fill="#fbe7b5"/>
+      <polygon points="120,56 160,56 140,40" fill="#c0392b"/>
+      <polygon points="150,63 300,40 300,86" fill="#fbe7b5" opacity=".22"/>
+    </g>
+    <rect y="170" width="860" height="70" fill="url(#sea)"/>
+    <!-- sailboat -->
+    <g>
+      <polygon points="690,196 780,196 766,212 702,212" fill="#f4f1ea"/>
+      <rect x="733" y="120" width="3" height="76" fill="#173b5c"/>
+      <polygon points="738,124 738,190 786,190" fill="#f4f1ea"/><polygon points="731,134 731,190 696,190" fill="#e8d6b0"/>
+    </g>
+    <g fill="none" stroke="#fff" stroke-width="2" opacity=".45" stroke-linecap="round">
+      <path d="M20 190 q14 -8 28 0 t28 0 t28 0"/><path d="M200 214 q14 -8 28 0 t28 0 t28 0"/><path d="M430 196 q14 -8 28 0 t28 0 t28 0"/><path d="M560 222 q14 -8 28 0 t28 0 t28 0"/><path d="M790 224 q10 -6 20 0 t20 0"/>
+    </g>
+  </svg>
   <p>Five guests stay in two rooms at Disney's Yacht Club Resort (EPCOT Resort Area). Check-in is after 3:00 PM on December 29 and check-out is before 11:00 AM on January 1.</p>
-  <div class="tablewrap"><table>
-    <tr><th>Guest</th><th>Room</th></tr>
-    <tr><td>JW</td><td>Room 1</td></tr>
-    <tr><td>EPW</td><td>Room 1</td></tr>
-    <tr><td>NT</td><td>Room 1</td></tr>
-    <tr><td>NW</td><td>Room 2</td></tr>
-    <tr><td>BW</td><td>Room 2</td></tr>
-  </table></div>
+  <div class="rooms">
+    <div class="room"><svg viewBox="0 0 340 130" role="img" aria-label="Illustration of a nautical hotel room with two beds"><rect width="340" height="130" fill="#dfe8f0"/><rect y="104" width="340" height="26" fill="#c9b48f"/><g fill="#fff" opacity=".7"><rect y="18" width="340" height="6"/><rect y="38" width="340" height="6"/></g><rect x="30" y="74" width="92" height="40" rx="5" fill="#f4f1ea"/><rect x="30" y="58" width="92" height="22" rx="5" fill="#1f4e79"/><rect x="38" y="82" width="34" height="14" rx="4" fill="#fff"/><rect x="150" y="74" width="92" height="40" rx="5" fill="#f4f1ea"/><rect x="150" y="58" width="92" height="22" rx="5" fill="#1f4e79"/><rect x="158" y="82" width="34" height="14" rx="4" fill="#fff"/><rect x="126" y="86" width="20" height="28" fill="#b98b5a"/><rect x="132" y="68" width="8" height="18" fill="#fbe7b5"/><circle cx="292" cy="50" r="24" fill="#8fc1e3" stroke="#b98b5a" stroke-width="6"/><path d="M272 56 q10 -8 20 0 t20 0" fill="none" stroke="#fff" stroke-width="2"/><rect x="262" y="88" width="46" height="26" rx="4" fill="#fff" stroke="#b98b5a" stroke-width="3"/><g stroke="#b98b5a" stroke-width="2"><line x1="272" y1="88" x2="272" y2="114"/><line x1="285" y1="88" x2="285" y2="114"/><line x1="298" y1="88" x2="298" y2="114"/></g></svg><div class="body"><h3>Room 1</h3><div class="who"><span>JW</span><span>NW</span><span>BW</span></div><p>JW, NW and BW</p></div></div>
+    <div class="room"><svg viewBox="0 0 340 130" role="img" aria-label="Illustration of a nautical hotel room with two beds"><rect width="340" height="130" fill="#dfe8f0"/><rect y="104" width="340" height="26" fill="#c9b48f"/><g fill="#fff" opacity=".7"><rect y="18" width="340" height="6"/><rect y="38" width="340" height="6"/></g><rect x="30" y="74" width="92" height="40" rx="5" fill="#f4f1ea"/><rect x="30" y="58" width="92" height="22" rx="5" fill="#1f4e79"/><rect x="38" y="82" width="34" height="14" rx="4" fill="#fff"/><rect x="150" y="74" width="92" height="40" rx="5" fill="#f4f1ea"/><rect x="150" y="58" width="92" height="22" rx="5" fill="#1f4e79"/><rect x="158" y="82" width="34" height="14" rx="4" fill="#fff"/><rect x="126" y="86" width="20" height="28" fill="#b98b5a"/><rect x="132" y="68" width="8" height="18" fill="#fbe7b5"/><circle cx="292" cy="50" r="24" fill="#8fc1e3" stroke="#b98b5a" stroke-width="6"/><path d="M272 56 q10 -8 20 0 t20 0" fill="none" stroke="#fff" stroke-width="2"/><rect x="270" y="84" width="34" height="30" rx="4" fill="#1f4e79"/><rect x="266" y="100" width="42" height="14" rx="4" fill="#27639a"/></svg><div class="body"><h3>Room 2</h3><div class="who"><span>EPW</span><span>NT</span></div><p>EPW and NT</p></div></div>
+  </div>
+  <p class="note">This is who sleeps where. The two reservations list guests differently, as shown under Hotel reservations.</p>
 </section>
 
 <section id="daily">
@@ -105,13 +155,13 @@
 
 <section id="hotel">
   <h2>Hotel reservations</h2>
-  <p>Both rooms are at Disney's Yacht Club Resort for December 29, 2026 to January 1, 2027. The deposit is paid on both and online check-in is open.</p>
+  <p>Both reservations are at Disney's Yacht Club Resort for December 29, 2026 to January 1, 2027. The deposit is paid on both and online check-in is open.</p>
   <div class="tablewrap"><table>
-    <tr><th>Room</th><th>Confirmation number</th><th>Guests</th><th>Booked by</th><th>Balance due at check-in</th></tr>
-    <tr><td>Room 1</td><td class="num">619706068591</td><td>JW, EPW, NT</td><td>JW</td><td>$2,472.76</td></tr>
-    <tr><td>Room 2</td><td class="num">616761469527</td><td>NW, BW</td><td>NW</td><td>$2,472.76</td></tr>
+    <tr><th>Confirmation number</th><th>Booked by</th><th>Guests listed on it</th><th>Balance due at check-in</th></tr>
+    <tr><td class="num">619706068591</td><td>JW</td><td>JW, EPW, NT</td><td>$2,472.76</td></tr>
+    <tr><td class="num">616761469527</td><td>NW</td><td>NW, BW</td><td>$2,472.76</td></tr>
   </table></div>
-  <p class="note">Disney lists (407) 939-1936 for help with Room 2.</p>
+  <p class="note">The guest lists on the reservations differ from the sleeping plan above (Room 1 is JW, NW and BW. Room 2 is EPW and NT). Ask the front desk at check-in to set room keys to match. Disney lists (407) 939-1936 for help with the second reservation.</p>
 </section>
 
 <section id="tickets">
@@ -143,5 +193,30 @@
 
 </main>
 <footer>Updated December 19, 2026.</footer>
+<script>
+(function(){
+  var TO="jwilson2@usf.edu";
+  function el(t,c,x){ var e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e; }
+  Array.prototype.forEach.call(document.querySelectorAll("#daily .day"), function(day){
+    var date=day.querySelector(".date").textContent, plan=day.querySelector(".plan").textContent;
+    var box=el("details","cform"), sum=el("summary",null,"Comment on this day");
+    var who=el("select"); ["Choose your initials","NW","EPW","NT","JW"].forEach(function(v,i){ var o=el("option",null,v); if(!i) o.value=""; who.appendChild(o); });
+    who.setAttribute("aria-label","Who is commenting on "+date);
+    var ta=el("textarea"); ta.placeholder="Your comment on "+date; ta.setAttribute("aria-label","Comment on "+date);
+    var btn=el("button",null,"Email comment to JW"); btn.type="button";
+    var st=el("p","status","");
+    btn.onclick=function(){
+      var c=ta.value.trim();
+      if(!c){ st.textContent="Write a comment first."; return; }
+      if(!who.value){ st.textContent="Choose your initials first."; return; }
+      var body="Comment from "+who.value+" on "+date+"\n\nPlan\n"+plan+"\n\nComment\n"+c;
+      window.location.href="mailto:"+TO+"?subject="+encodeURIComponent("Disney itinerary comment, "+date+", from "+who.value)+"&body="+encodeURIComponent(body);
+      st.textContent="Your email app should open with the comment filled in. Press send there.";
+    };
+    box.appendChild(sum); box.appendChild(who); box.appendChild(ta); box.appendChild(btn); box.appendChild(st);
+    day.lastElementChild.appendChild(box);
+  });
+})();
+</script>
 </body>
 </html>

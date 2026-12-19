@@ -43,6 +43,23 @@
   .bar .count { flex:1; font-size:.92rem; color:var(--muted); }
   .bar button { border:0; background:var(--accent); color:#fff; padding:10px 14px; border-radius:8px; font:inherit; font-weight:600; cursor:pointer; }
   .bar button.ghost { background:none; color:var(--accent); border:1px solid var(--line); }
+
+  .opt { position:relative; }
+  .rank { position:absolute; top:10px; right:12px; background:var(--pickline); color:#fff; border-radius:999px;
+    min-width:26px; height:26px; line-height:26px; text-align:center; font-weight:700; font-size:.85rem; padding:0 8px; }
+  .vote { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; margin:22px 0 0; scroll-margin-top:70px; }
+  .vote h2 { margin-top:0; }
+  .vote label { display:block; font-weight:600; margin:12px 0 4px; }
+  .vote select, .vote textarea { width:100%; font:inherit; padding:9px 10px; border:1px solid var(--line); border-radius:8px; background:#fff; color:var(--ink); }
+  .vote textarea { min-height:90px; resize:vertical; }
+  .ranklist { margin:6px 0 0; padding:0; list-style:none; }
+  .ranklist li { padding:6px 0; border-bottom:1px solid var(--line); font-size:.95rem; }
+  .ranklist li b { color:var(--accent); }
+  .ranklist .none { color:var(--muted); border:0; }
+  .actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:14px; }
+  .actions button { border:0; background:var(--accent); color:#fff; padding:11px 14px; border-radius:8px; font:inherit; font-weight:600; cursor:pointer; flex:1; min-width:140px; }
+  .actions button.ghost { background:none; color:var(--accent); border:1px solid var(--line); }
+  .status { color:var(--muted); font-size:.9rem; margin:10px 0 0; min-height:1.2em; }
   @media (max-width:520px) { .opt { grid-template-columns:1fr; } }
 </style>
 </head>
@@ -55,14 +72,29 @@
   <a href="index.html">Itinerary</a><a href="dining.html" class="on">Dining</a><a href="rides.html">BW rides</a>
 </div></nav>
 <main>
-  <p class="alert">These times were open in Disney's reservation system on the morning of December 19, 2026. Nothing is booked yet and times change often. Tap any option to mark it as a pick, then use Copy picks to send the list.</p>
+  <p class="alert">These times were open in Disney's reservation system on the morning of December 19, 2026. Nothing is booked yet and times change often. To vote, tap options in order of preference. The first tap is your first choice, the second tap your second, and so on. Tap again to remove one. Then send your ranking from the form at the bottom.</p>
   <div class="tabs" role="tablist" id="tabs"></div>
   <div id="panel"></div>
+  <section class="vote" id="vote">
+    <h2>Send your ranking</h2>
+    <p class="plan">Your choices for all three dates are listed here in the order you tapped them.</p>
+    <ul class="ranklist" id="ranklist"></ul>
+    <label for="who">Who is voting</label>
+    <select id="who"><option value="">Choose your initials</option><option>NW</option><option>EPW</option><option>NT</option><option>JW</option></select>
+    <label for="comment">Comments</label>
+    <textarea id="comment" placeholder="Anything else, such as a time you prefer or a place to avoid"></textarea>
+    <div class="actions">
+      <button id="email" type="button">Email to JW</button>
+      <button id="share" type="button" class="ghost">Send another way</button>
+      <button id="copy" type="button" class="ghost">Copy</button>
+    </div>
+    <p class="status" id="status"></p>
+  </section>
 </main>
 <div class="bar"><div class="wrap">
-  <div class="count" id="count">No picks yet</div>
+  <div class="count" id="count">No choices yet</div>
   <button class="ghost" id="clear" type="button">Clear</button>
-  <button id="copy" type="button">Copy picks</button>
+  <button id="review" type="button">Review and send</button>
 </div></div>
 <script>
 // t = known open times, more = count of further times not listed, tag = short label
@@ -147,10 +179,11 @@ var DAYS = [
     ]}
    ]}
 ];
-var picks = {}, current = "d29";
+var TO = "jwilson2@usf.edu";
+var picks = {}, current = "d29";   // picks[dayId + "|" + meal] = ordered array of option labels
 function mins(s){ var m=s.match(/(\d+):(\d+) (AM|PM)/); var h=+m[1]%12; if(m[3]==="PM") h+=12; return h*60+ +m[2]; }
 function el(tag, cls, text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
-function key(d, meal, o){ return d.label+" | "+meal+" | "+o.n+" ("+o.w+")"; }
+function label(o){ return o.n+" ("+o.w+"), open "+o.t.join(", ")+(o.more?" and later":""); }
 function renderTabs(){
   var tabs=document.getElementById("tabs"); tabs.innerHTML="";
   DAYS.forEach(function(d){
@@ -166,35 +199,80 @@ function renderPanel(){
   var p=document.getElementById("panel"); p.innerHTML="";
   p.appendChild(el("p","plan",d.plan));
   d.meals.forEach(function(m){
+    var k=d.id+"|"+m.meal, list=picks[k]||[];
     p.appendChild(el("h2",null,m.meal+" options, earliest first"));
     m.opts.slice().sort(function(a,b){return mins(a.t[0])-mins(b.t[0]);}).forEach(function(o){
-      var k=key(d,m.meal,o), row=el("div","opt"+(picks[k]?" picked":""));
+      var lab=label(o), pos=list.indexOf(lab), row=el("div","opt"+(pos>-1?" picked":""));
       row.appendChild(el("div","first",o.t[0]));
       var body=el("div"), name=el("div","name",o.n);
       if(o.tag) name.appendChild(el("span","tag",o.tag));
-      body.appendChild(name); body.appendChild(el("div","where",o.w+" · "+o.c));
+      body.appendChild(name); body.appendChild(el("div","where",o.w+" \u00b7 "+o.c));
       var times=el("div","times");
       o.t.forEach(function(t){ times.appendChild(el("span",null,t)); });
       if(o.more) times.appendChild(el("span","more","plus "+o.more+" later time"+(o.more>1?"s":"")));
       body.appendChild(times); row.appendChild(body);
-      row.onclick=function(){ if(picks[k]) delete picks[k]; else picks[k]=o.t.join(", ")+(o.more?" and later":""); renderPanel(); renderCount(); };
+      if(pos>-1) row.appendChild(el("div","rank","#"+(pos+1)));
+      row.onclick=function(){
+        var cur=picks[k]||[], i=cur.indexOf(lab);
+        if(i>-1) cur.splice(i,1); else cur.push(lab);
+        if(cur.length) picks[k]=cur; else delete picks[k];
+        renderPanel(); renderSummary();
+      };
       p.appendChild(row);
     });
   });
 }
-function renderCount(){
-  var n=Object.keys(picks).length;
-  document.getElementById("count").textContent = n ? n+" pick"+(n>1?"s":"")+" marked" : "No picks yet";
+function total(){ var n=0; Object.keys(picks).forEach(function(k){ n+=picks[k].length; }); return n; }
+function renderSummary(){
+  var n=total(), ul=document.getElementById("ranklist"); ul.innerHTML="";
+  document.getElementById("count").textContent = n ? n+" choice"+(n>1?"s":"")+" ranked" : "No choices yet";
+  if(!n){ ul.appendChild(el("li","none","Nothing ranked yet. Tap options above to rank them.")); return; }
+  DAYS.forEach(function(d){ d.meals.forEach(function(m){
+    var list=picks[d.id+"|"+m.meal]; if(!list) return;
+    var li=el("li"); li.appendChild(el("b",null,d.label+", "+m.meal)); 
+    list.forEach(function(x,i){ li.appendChild(el("div",null,(i+1)+". "+x)); });
+    ul.appendChild(li);
+  }); });
 }
-document.getElementById("clear").onclick=function(){ picks={}; renderPanel(); renderCount(); };
-document.getElementById("copy").onclick=function(){
-  var keys=Object.keys(picks); if(!keys.length){ document.getElementById("count").textContent="Tap an option first"; return; }
-  var text="Dining picks\n"+keys.map(function(k){ return "- "+k+" | open "+picks[k]; }).join("\n");
-  var done=function(){ document.getElementById("count").textContent="Copied "+keys.length+" pick"+(keys.length>1?"s":""); };
-  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done, function(){ window.prompt("Copy these picks", text); }); }
-  else { window.prompt("Copy these picks", text); }
+function buildText(){
+  var who=document.getElementById("who").value, c=document.getElementById("comment").value.trim();
+  var lines=["Dining ranking from "+(who||"(no initials chosen)"),""];
+  DAYS.forEach(function(d){ d.meals.forEach(function(m){
+    var list=picks[d.id+"|"+m.meal]; if(!list) return;
+    lines.push(d.label+", "+m.meal);
+    list.forEach(function(x,i){ lines.push("  "+(i+1)+". "+x); });
+    lines.push("");
+  }); });
+  lines.push("Comments"); lines.push(c||"(none)");
+  return lines.join("\n");
+}
+function status(t){ document.getElementById("status").textContent=t; }
+function ready(){
+  if(!total() && !document.getElementById("comment").value.trim()){ status("Rank at least one option or add a comment first."); return false; }
+  if(!document.getElementById("who").value){ status("Choose your initials first."); return false; }
+  return true;
+}
+document.getElementById("clear").onclick=function(){ picks={}; renderPanel(); renderSummary(); status(""); };
+document.getElementById("review").onclick=function(){ document.getElementById("vote").scrollIntoView({behavior:"smooth"}); };
+document.getElementById("email").onclick=function(){
+  if(!ready()) return;
+  var who=document.getElementById("who").value;
+  window.location.href="mailto:"+TO+"?subject="+encodeURIComponent("Disney dining ranking from "+who)+"&body="+encodeURIComponent(buildText());
+  status("Your email app should open with the ranking filled in. Press send there.");
 };
-renderTabs(); renderPanel(); renderCount();
+document.getElementById("share").onclick=function(){
+  if(!ready()) return;
+  var text=buildText();
+  if(navigator.share){ navigator.share({title:"Disney dining ranking", text:text}).then(function(){ status("Shared."); }, function(){}); }
+  else { copyText(text); }
+};
+function copyText(text){
+  var done=function(){ status("Copied. Paste it into a text or email."); };
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done, function(){ window.prompt("Copy this ranking", text); }); }
+  else { window.prompt("Copy this ranking", text); }
+}
+document.getElementById("copy").onclick=function(){ if(ready()) copyText(buildText()); };
+renderTabs(); renderPanel(); renderSummary();
 </script>
 </body>
 </html>
