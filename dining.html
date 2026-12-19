@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Dining options by date and time</title>
+<title>Dining reservations</title>
 <style>
   :root { --ink:#1c2330; --muted:#5b6577; --line:#d9dee7; --bg:#f6f4ef; --card:#fff;
     --accent:#1f4e79; --accent-soft:#e8eef5; --gold:#b8860b; --pick:#e6f4ea; --pickline:#2e7d4f; }
@@ -78,209 +78,18 @@
 </head>
 <body>
 <header><div class="wrap">
-  <h1>Dining options by date and time</h1>
+  <h1>Dining reservations</h1>
   <p>Party of five &middot; Disney World, December 29 to 31, 2026</p>
 </div></header>
-<nav class="site" aria-label="Pages"><div class="wrap"><a href="index.html">Itinerary</a><a href="dining.html" class="on">Dining vote</a><a href="rides.html">BW rides</a></div></nav>
+<nav class="site" aria-label="Pages"><div class="wrap"><a href="index.html">Itinerary</a><a href="dining.html" class="on">Dining</a><a href="rides.html">BW rides</a></div></nav>
 <main>
-  <p class="alert">These times were open in Disney's reservation system on the morning of December 19, 2026. Dinners are now booked from NW's vote (Dec 29 bluezoo 6:30 PM, Dec 30 Garden Grill 7:20 PM, Dec 31 Rainforest Cafe at Animal Kingdom 5:15 PM). Confirmation numbers are on the Itinerary page. Voting stays open if anyone wants a change. To vote, tap options in order of preference. The first tap is your first choice, the second tap your second, and so on. Tap again to remove one. Then submit your vote from the form at the bottom.</p>
-  <div class="tabs" role="tablist" id="tabs"></div>
-  <div id="panel"></div>
-  <section class="vote" id="vote">
-    <h2>Submit your vote</h2>
-    <p class="plan">Your choices for all three dates are listed here in the order you tapped them.</p>
-    <ul class="ranklist" id="ranklist"></ul>
-    <label for="who">Who is voting</label>
-    <select id="who"><option value="">Choose your initials</option><option>NW</option><option>EPW</option><option>NT</option><option>JW</option></select>
-    <label for="comment">Comments</label>
-    <textarea id="comment" placeholder="Anything else, such as a time you prefer or a place to avoid"></textarea>
-    <div class="actions">
-      <button id="submit" type="button">Submit vote</button>
-      <button id="copy" type="button" class="ghost">Copy</button>
-    </div>
-    <p class="status" id="status"></p>
-  </section>
+  <p class="alert">All three dinners are booked for five guests under JW. Cancel at least 2 hours ahead to avoid a fee of $10 per person.</p>
+  <table style="width:100%;border-collapse:collapse;background:#fff">
+    <tr><th style="text-align:left;padding:10px;border-bottom:2px solid #d5dde6">Date</th><th style="text-align:left;padding:10px;border-bottom:2px solid #d5dde6">Time</th><th style="text-align:left;padding:10px;border-bottom:2px solid #d5dde6">Restaurant</th><th style="text-align:left;padding:10px;border-bottom:2px solid #d5dde6">Confirmation</th></tr>
+    <tr><td style="padding:10px;border-bottom:1px solid #e3e8ee">Tue, Dec 29</td><td style="padding:10px;border-bottom:1px solid #e3e8ee">6:30 PM</td><td style="padding:10px;border-bottom:1px solid #e3e8ee">Todd English's bluezoo<br><small>Swan and Dolphin, a short walk from the Yacht Club. Signature dining with a dress code.</small></td><td style="padding:10px;border-bottom:1px solid #e3e8ee">356353726714</td></tr>
+    <tr><td style="padding:10px;border-bottom:1px solid #e3e8ee">Wed, Dec 30</td><td style="padding:10px;border-bottom:1px solid #e3e8ee">7:20 PM</td><td style="padding:10px;border-bottom:1px solid #e3e8ee">Garden Grill (Chip 'n' Dale's Harvest Feast)<br><small>EPCOT, Land pavilion. Character dining.</small></td><td style="padding:10px;border-bottom:1px solid #e3e8ee">356353726432</td></tr>
+    <tr><td style="padding:10px">Thu, Dec 31</td><td style="padding:10px">5:15 PM</td><td style="padding:10px">Rainforest Cafe<br><small>Animal Kingdom main entrance.</small></td><td style="padding:10px">356353726239</td></tr>
+  </table>
 </main>
-<div class="bar"><div class="wrap">
-  <div class="count" id="count">No choices yet</div>
-  <button class="ghost" id="clear" type="button">Clear</button>
-  <button id="review" type="button">Review and vote</button>
-</div></div>
-<script>
-// t = known open times, more = count of further times not listed, tag = short label
-var DAYS = [
- { id:"d29", label:"Tue, Dec 29", sub:"Dinner near the Yacht Club",
-   plan:"Animal Kingdom, then Hollywood Studios for some. Everyone meets at the Yacht Club for dinner.",
-   meals:[
-    { meal:"Dinner", opts:[
-      {n:"Todd English's bluezoo", w:"Dolphin Hotel, short walk", c:"Seafood, $$$", t:["5:00 PM","5:30 PM","6:30 PM","6:45 PM"], more:11},
-      {n:"Amare", w:"Swan Reserve, short walk", c:"Greek and Mediterranean, $$$", t:["5:00 PM","5:15 PM","5:30 PM","5:45 PM"], more:17},
-      {n:"Rosa Mexicano", w:"Dolphin Hotel, short walk", c:"Mexican, $$$", t:["8:00 PM","8:15 PM","8:30 PM","9:00 PM"], more:7},
-      {n:"Cape May Cafe", w:"Beach Club, next door", c:"Seafood buffet, $$$", t:["8:10 PM","8:15 PM","8:30 PM","8:45 PM"]},
-      {n:"Il Mulino", w:"Swan Hotel, short walk", c:"Italian, $$$", t:["8:30 PM","8:45 PM","9:00 PM","9:15 PM"], more:5},
-      {n:"Ale & Compass", w:"Yacht Club, in the hotel", c:"American, $$", t:["8:45 PM"]},
-      {n:"Bourbon Steak", w:"Dolphin Hotel, short walk", c:"Steakhouse, $$$", t:["8:45 PM","9:00 PM","9:15 PM","9:30 PM"], more:3},
-      {n:"Sebastian's Bistro", w:"Caribbean Beach Resort, by Skyliner", c:"Latin and Caribbean, family style, $$", t:["8:45 PM","9:00 PM","9:20 PM"]},
-      {n:"Trattoria al Forno", w:"BoardWalk, short walk", c:"Italian, $$", t:["9:45 PM"]}
-    ]}
-   ]},
- { id:"d30", label:"Wed, Dec 30", sub:"EPCOT day",
-   plan:"Full day at EPCOT for everyone. Options inside the park come first, then the hotels next to it.",
-   meals:[
-    { meal:"Dinner", opts:[
-      {n:"La Hacienda de San Angel", w:"EPCOT, Mexico", c:"Mexican, $$", t:["3:30 PM","3:45 PM","4:00 PM","4:15 PM"]},
-      {n:"Nine Dragons", w:"EPCOT, China", c:"Chinese, $$", t:["3:30 PM","3:45 PM","4:00 PM","4:15 PM"], more:9},
-      {n:"Garden Grill", w:"EPCOT, The Land", c:"Character meal, family style, $$$$", tag:"Characters", t:["3:50 PM","7:20 PM","7:30 PM","7:45 PM"]},
-      {n:"La Crêperie de Paris", w:"EPCOT, France", c:"Crêpes, $$", t:["4:30 PM","5:00 PM","5:30 PM","6:00 PM"], more:5},
-      {n:"Chefs de France", w:"EPCOT, France", c:"French, $$", t:["4:40 PM"]},
-      {n:"Bourbon Steak", w:"Dolphin Hotel, short walk", c:"Steakhouse, $$$", t:["5:00 PM","5:30 PM","6:15 PM","8:45 PM"], more:3},
-      {n:"Amare", w:"Swan Reserve, short walk", c:"Greek and Mediterranean, $$$", t:["5:00 PM","5:15 PM","5:30 PM","5:45 PM"], more:17},
-      {n:"Cape May Cafe", w:"Beach Club, next door", c:"Seafood buffet, $$$", t:["7:15 PM","8:00 PM","8:15 PM","8:30 PM"], more:1},
-      {n:"Il Mulino", w:"Swan Hotel, short walk", c:"Italian, $$$", t:["8:00 PM","8:15 PM","8:30 PM","8:45 PM"], more:7},
-      {n:"Ale & Compass", w:"Yacht Club, in the hotel", c:"American, $$", t:["8:25 PM","8:35 PM","8:45 PM"]},
-      {n:"Coral Reef", w:"EPCOT, The Seas", c:"Seafood, aquarium view, $$$", t:["8:35 PM","8:50 PM"]},
-      {n:"Sebastian's Bistro", w:"Caribbean Beach Resort, by Skyliner", c:"Latin and Caribbean, family style, $$", t:["8:50 PM","9:00 PM","9:20 PM"]},
-      {n:"Rosa Mexicano", w:"Dolphin Hotel, short walk", c:"Mexican, $$$", t:["9:30 PM","9:45 PM","10:00 PM","10:15 PM"], more:2},
-      {n:"Trattoria al Forno", w:"BoardWalk, short walk", c:"Italian, $$", t:["9:45 PM"]}
-    ]}
-   ]},
- { id:"d31", label:"Thu, Dec 31", sub:"New Year's Eve",
-   plan:"Magic Kingdom during the day, EPCOT at night. Nothing is open for dinner at EPCOT, Magic Kingdom or the Yacht Club, so dinner options are at Disney Springs, Animal Kingdom and Hollywood Studios.",
-   meals:[
-    { meal:"Dinner", opts:[
-      {n:"Wine Bar George", w:"Disney Springs", c:"American, $$", t:["3:00 PM","3:30 PM","4:00 PM","4:30 PM"], more:5},
-      {n:"The Edison", w:"Disney Springs", c:"American, $$", t:["3:05 PM","3:20 PM","3:35 PM","3:50 PM"], more:3},
-      {n:"Tusker House", w:"Animal Kingdom", c:"Character buffet, $$$$", tag:"Characters", t:["3:35 PM","4:00 PM","4:05 PM","4:20 PM"], more:10},
-      {n:"Enzo's Hideaway", w:"Disney Springs", c:"Italian, $$", t:["3:50 PM","4:00 PM","4:35 PM"]},
-      {n:"Jaleo by José Andrés", w:"Disney Springs", c:"Spanish, $$", t:["4:00 PM","4:15 PM","4:30 PM","4:45 PM"], more:23},
-      {n:"Frontera Cocina", w:"Disney Springs", c:"Mexican, $$", t:["4:00 PM","4:15 PM","4:30 PM","4:45 PM"], more:21},
-      {n:"Paddlefish", w:"Disney Springs", c:"Seafood and steak, $$$", t:["4:00 PM","4:15 PM","4:30 PM","4:45 PM"], more:12},
-      {n:"Paradiso 37", w:"Disney Springs", c:"Latin, $$", t:["4:00 PM","4:15 PM","4:30 PM","4:45 PM"], more:24},
-      {n:"House of Blues", w:"Disney Springs", c:"Southern and American, $$", t:["4:00 PM","4:15 PM","4:30 PM","4:45 PM"], more:22},
-      {n:"Planet Hollywood", w:"Disney Springs", c:"American, $$", t:["4:00 PM","4:15 PM","4:30 PM","4:45 PM"], more:22},
-      {n:"eet by Maneet Chauhan", w:"Disney Springs", c:"Indian, $$", t:["4:00 PM","4:15 PM","4:30 PM","4:45 PM"], more:19},
-      {n:"Splitsville", w:"Disney Springs", c:"American, $$", t:["4:00 PM","4:30 PM","5:00 PM","5:30 PM"], more:7},
-      {n:"Maria & Enzo's", w:"Disney Springs", c:"Italian, $$", t:["4:00 PM","4:15 PM","4:30 PM","8:20 PM"]},
-      {n:"Terralina Crafted Italian", w:"Disney Springs", c:"Italian, $$", t:["4:00 PM","6:10 PM","10:40 PM"]},
-      {n:"Tiffins", w:"Animal Kingdom", c:"International, $$$", t:["4:10 PM"]},
-      {n:"Morimoto Asia", w:"Disney Springs", c:"Pan-Asian, $$$", t:["4:35 PM","9:15 PM"]},
-      {n:"Rainforest Cafe", w:"Animal Kingdom entrance", c:"American, $$", t:["5:15 PM","5:30 PM","5:45 PM","6:15 PM"], more:8},
-      {n:"The Beak and Barrel", w:"Magic Kingdom", c:"Tavern with snacks, $$", tag:"Snacks only", t:["6:20 PM","10:55 PM","11:00 PM","11:40 PM"], more:1},
-      {n:"Rainforest Cafe", w:"Disney Springs", c:"American, $$", t:["8:45 PM","9:00 PM","9:15 PM","9:30 PM"], more:5},
-      {n:"Hollywood & Vine", w:"Hollywood Studios", c:"Character buffet, $$$$", tag:"Characters", t:["8:55 PM","9:05 PM","9:40 PM","9:45 PM"]},
-      {n:"T-REX", w:"Disney Springs", c:"American, $$", t:["9:30 PM","10:15 PM","10:30 PM","10:45 PM"]},
-      {n:"50's Prime Time Café", w:"Hollywood Studios", c:"American, $$", t:["10:10 PM","10:15 PM","10:50 PM"]},
-      {n:"The Hollywood Brown Derby", w:"Hollywood Studios", c:"American, $$$", t:["10:35 PM","10:50 PM"]}
-    ]}
-   ]}
-];
-var picks = {}, current = "d29";   // picks[dayId + "|" + meal] = ordered array of option labels
-function mins(s){ var m=s.match(/(\d+):(\d+) (AM|PM)/); var h=+m[1]%12; if(m[3]==="PM") h+=12; return h*60+ +m[2]; }
-function el(tag, cls, text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
-function label(o){ return o.n+" ("+o.w+"), open "+o.t.join(", ")+(o.more?" and later":""); }
-function renderTabs(){
-  var tabs=document.getElementById("tabs"); tabs.innerHTML="";
-  DAYS.forEach(function(d){
-    var b=el("button"); b.type="button"; b.setAttribute("role","tab");
-    b.setAttribute("aria-selected", d.id===current ? "true":"false");
-    b.appendChild(document.createTextNode(d.label)); b.appendChild(el("small",null,d.sub));
-    b.onclick=function(){ current=d.id; renderTabs(); renderPanel(); window.scrollTo(0,0); };
-    tabs.appendChild(b);
-  });
-}
-function renderPanel(){
-  var d=DAYS.filter(function(x){return x.id===current;})[0];
-  var p=document.getElementById("panel"); p.innerHTML="";
-  p.appendChild(el("p","plan",d.plan));
-  d.meals.forEach(function(m){
-    var k=d.id+"|"+m.meal, list=picks[k]||[];
-    p.appendChild(el("h2",null,m.meal+" options, earliest first"));
-    var grid=el("div","optgrid"); p.appendChild(grid);
-    m.opts.slice().sort(function(a,b){return mins(a.t[0])-mins(b.t[0]);}).forEach(function(o){
-      var lab=label(o), pos=list.indexOf(lab), row=el("div","opt"+(pos>-1?" picked":""));
-      row.appendChild(el("div","first",o.t[0]));
-      var body=el("div"), name=el("div","name",o.n);
-      if(o.tag) name.appendChild(el("span","tag",o.tag));
-      body.appendChild(name); body.appendChild(el("div","where",o.w+" \u00b7 "+o.c));
-      var times=el("div","times");
-      o.t.forEach(function(t){ times.appendChild(el("span",null,t)); });
-      if(o.more) times.appendChild(el("span","more","plus "+o.more+" later time"+(o.more>1?"s":"")));
-      body.appendChild(times); row.appendChild(body);
-      if(pos>-1) row.appendChild(el("div","rank","#"+(pos+1)));
-      row.onclick=function(){
-        var cur=picks[k]||[], i=cur.indexOf(lab);
-        if(i>-1) cur.splice(i,1); else cur.push(lab);
-        if(cur.length) picks[k]=cur; else delete picks[k];
-        renderPanel(); renderSummary();
-      };
-      grid.appendChild(row);
-    });
-  });
-}
-function total(){ var n=0; Object.keys(picks).forEach(function(k){ n+=picks[k].length; }); return n; }
-function renderSummary(){
-  var n=total(), ul=document.getElementById("ranklist"); ul.innerHTML="";
-  document.getElementById("count").textContent = n ? n+" choice"+(n>1?"s":"")+" ranked" : "No choices yet";
-  if(!n){ ul.appendChild(el("li","none","Nothing ranked yet. Tap options above to rank them.")); return; }
-  DAYS.forEach(function(d){ d.meals.forEach(function(m){
-    var list=picks[d.id+"|"+m.meal]; if(!list) return;
-    var li=el("li"); li.appendChild(el("b",null,d.label+", "+m.meal)); 
-    list.forEach(function(x,i){ li.appendChild(el("div",null,(i+1)+". "+x)); });
-    ul.appendChild(li);
-  }); });
-}
-function buildText(){
-  var who=document.getElementById("who").value, c=document.getElementById("comment").value.trim();
-  var lines=["Dining ranking from "+(who||"(no initials chosen)"),""];
-  DAYS.forEach(function(d){ d.meals.forEach(function(m){
-    var list=picks[d.id+"|"+m.meal]; if(!list) return;
-    lines.push(d.label+", "+m.meal);
-    list.forEach(function(x,i){ lines.push("  "+(i+1)+". "+x); });
-    lines.push("");
-  }); });
-  lines.push("Comments"); lines.push(c||"(none)");
-  return lines.join("\n");
-}
-function status(t){ document.getElementById("status").textContent=t; }
-function ready(){
-  if(!total() && !document.getElementById("comment").value.trim()){ status("Rank at least one option or add a comment first."); return false; }
-  if(!document.getElementById("who").value){ status("Choose your initials first."); return false; }
-  return true;
-}
-document.getElementById("clear").onclick=function(){ picks={}; renderPanel(); renderSummary(); status(""); };
-document.getElementById("review").onclick=function(){ document.getElementById("vote").scrollIntoView({behavior:"smooth"}); };
-var FORM="https://docs.google.com/forms/d/e/1FAIpQLSducdvP8It1JVqkh9RFrpqWESsQt_doEnlaNSyHz3mAsteVrw/formResponse";
-function rankingText(){
-  var lines=[];
-  DAYS.forEach(function(d){ d.meals.forEach(function(m){
-    var list=picks[d.id+"|"+m.meal]; if(!list) return;
-    lines.push(d.label+", "+m.meal);
-    list.forEach(function(x,i){ lines.push("  "+(i+1)+". "+x); });
-  }); });
-  return lines.join("\n");
-}
-document.getElementById("submit").onclick=function(){
-  if(!ready()) return;
-  var btn=this, body=new URLSearchParams();
-  body.append("entry.978557523", document.getElementById("who").value);
-  body.append("entry.1986141792", rankingText() || "(no ranking)");
-  body.append("entry.498075063", document.getElementById("comment").value.trim());
-  btn.disabled=true; status("Sending your vote.");
-  fetch(FORM,{method:"POST",mode:"no-cors",body:body}).then(function(){
-    status("Vote recorded. Thank you. You can change your choices and submit again, and the latest one counts.");
-    btn.disabled=false;
-  },function(){
-    status("The vote could not be sent. Check your connection and try again, or use Copy and text it.");
-    btn.disabled=false;
-  });
-};
-function copyText(text){
-  var done=function(){ status("Copied. Paste it into a text or email."); };
-  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done, function(){ window.prompt("Copy this ranking", text); }); }
-  else { window.prompt("Copy this ranking", text); }
-}
-document.getElementById("copy").onclick=function(){ if(ready()) copyText(buildText()); };
-renderTabs(); renderPanel(); renderSummary();
-</script>
 </body>
 </html>
