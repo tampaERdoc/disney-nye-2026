@@ -72,11 +72,11 @@
   <a href="index.html">Itinerary</a><a href="dining.html" class="on">Dining</a><a href="rides.html">BW rides</a>
 </div></nav>
 <main>
-  <p class="alert">These times were open in Disney's reservation system on the morning of December 19, 2026. Nothing is booked yet and times change often. To vote, tap options in order of preference. The first tap is your first choice, the second tap your second, and so on. Tap again to remove one. Then send your ranking from the form at the bottom.</p>
+  <p class="alert">These times were open in Disney's reservation system on the morning of December 19, 2026. Nothing is booked yet and times change often. To vote, tap options in order of preference. The first tap is your first choice, the second tap your second, and so on. Tap again to remove one. Then submit your vote from the form at the bottom.</p>
   <div class="tabs" role="tablist" id="tabs"></div>
   <div id="panel"></div>
   <section class="vote" id="vote">
-    <h2>Send your ranking</h2>
+    <h2>Submit your vote</h2>
     <p class="plan">Your choices for all three dates are listed here in the order you tapped them.</p>
     <ul class="ranklist" id="ranklist"></ul>
     <label for="who">Who is voting</label>
@@ -84,8 +84,8 @@
     <label for="comment">Comments</label>
     <textarea id="comment" placeholder="Anything else, such as a time you prefer or a place to avoid"></textarea>
     <div class="actions">
-      <button id="email" type="button">Email to JW</button>
-      <button id="share" type="button" class="ghost">Send another way</button>
+      <button id="submit" type="button">Submit vote</button>
+      <button id="email" type="button" class="ghost">Email to JW instead</button>
       <button id="copy" type="button" class="ghost">Copy</button>
     </div>
     <p class="status" id="status"></p>
@@ -94,7 +94,7 @@
 <div class="bar"><div class="wrap">
   <div class="count" id="count">No choices yet</div>
   <button class="ghost" id="clear" type="button">Clear</button>
-  <button id="review" type="button">Review and send</button>
+  <button id="review" type="button">Review and vote</button>
 </div></div>
 <script>
 // t = known open times, more = count of further times not listed, tag = short label
@@ -260,11 +260,30 @@ document.getElementById("email").onclick=function(){
   window.location.href="mailto:"+TO+"?subject="+encodeURIComponent("Disney dining ranking from "+who)+"&body="+encodeURIComponent(buildText());
   status("Your email app should open with the ranking filled in. Press send there.");
 };
-document.getElementById("share").onclick=function(){
+var FORM="https://docs.google.com/forms/d/e/1FAIpQLSducdvP8It1JVqkh9RFrpqWESsQt_doEnlaNSyHz3mAsteVrw/formResponse";
+function rankingText(){
+  var lines=[];
+  DAYS.forEach(function(d){ d.meals.forEach(function(m){
+    var list=picks[d.id+"|"+m.meal]; if(!list) return;
+    lines.push(d.label+", "+m.meal);
+    list.forEach(function(x,i){ lines.push("  "+(i+1)+". "+x); });
+  }); });
+  return lines.join("\n");
+}
+document.getElementById("submit").onclick=function(){
   if(!ready()) return;
-  var text=buildText();
-  if(navigator.share){ navigator.share({title:"Disney dining ranking", text:text}).then(function(){ status("Shared."); }, function(){}); }
-  else { copyText(text); }
+  var btn=this, body=new URLSearchParams();
+  body.append("entry.978557523", document.getElementById("who").value);
+  body.append("entry.1986141792", rankingText() || "(no ranking)");
+  body.append("entry.498075063", document.getElementById("comment").value.trim());
+  btn.disabled=true; status("Sending your vote.");
+  fetch(FORM,{method:"POST",mode:"no-cors",body:body}).then(function(){
+    status("Vote recorded. Thank you. You can change your choices and submit again, and the latest one counts.");
+    btn.disabled=false;
+  },function(){
+    status("The vote could not be sent. Check your connection, or use Email to JW instead.");
+    btn.disabled=false;
+  });
 };
 function copyText(text){
   var done=function(){ status("Copied. Paste it into a text or email."); };
