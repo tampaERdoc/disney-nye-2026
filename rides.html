@@ -16,9 +16,10 @@
   h1 { margin:0 0 6px; font-size:1.5rem; line-height:1.25; }
   header p { margin:0; opacity:.9; }
   nav.site { background:#173b5c; }
-  nav.site .wrap { padding:0 12px; }
-  nav.site a { display:inline-block; color:#fff; text-decoration:none; padding:11px 12px; font-size:.92rem; }
+  nav.site .wrap { max-width:860px; margin:0 auto; padding:0 12px; display:flex; }
+  nav.site a { display:inline-block; color:#fff; text-decoration:none; padding:12px 14px; font-size:.95rem; }
   nav.site a.on { background:rgba(255,255,255,.18); font-weight:600; }
+  @media (max-width:560px) { nav.site a { flex:1; text-align:center; padding:13px 6px; } }
   main { padding:16px 14px 48px; }
   .stat { display:flex; gap:12px; flex-wrap:wrap; margin:0 0 14px; }
   .stat div { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px 16px; flex:1; min-width:150px; }
@@ -36,6 +37,16 @@
   p.any { color:var(--muted); font-size:.93rem; margin:0 0 8px; }
   footer { max-width:860px; margin:0 auto; padding:0 16px 36px; color:var(--muted); font-size:.85rem; }
   a { color:var(--accent); }
+  @media (min-width:900px) {
+    header { padding:34px 28px 28px; }
+    header .wrap, .wrap, main, footer, nav.site .wrap, nav .wrap { max-width:1120px; }
+    h1 { font-size:1.9rem; }
+  }
+  @media (min-width:900px) {
+    main { padding:22px 20px 56px; }
+    .parks { display:grid; grid-template-columns:1fr 1fr; gap:16px; align-items:start; }
+    .parks section { margin:0; }
+  }
 </style>
 </head>
 <body>
@@ -43,9 +54,7 @@
   <h1>BW height and rides</h1>
   <p>Which Disney World rides BW can and cannot ride at his current height</p>
 </div></header>
-<nav class="site" aria-label="Pages"><div class="wrap">
-  <a href="index.html">Itinerary</a><a href="dining.html">Dining</a><a href="rides.html" class="on">BW rides</a>
-</div></nav>
+<nav class="site" aria-label="Pages"><div class="wrap"><a href="index.html">Itinerary</a><a href="dining.html">Dining vote</a><a href="rides.html" class="on">BW rides</a></div></nav>
 <main>
   <div class="stat">
     <div><b>40 inches</b><span>BW's current height</span></div>
@@ -54,6 +63,7 @@
   </div>
   <p class="alert">BW is exactly at the line for the 40 inch rides. Cast members measure at the entrance, so shoes matter. Children under 7 ride with someone 14 or older.</p>
 
+  <div class="parks">
   <section>
     <h2>Magic Kingdom</h2>
     <h3 class="no">Cannot ride</h3>
@@ -93,6 +103,7 @@
     <h3 class="any">Can ride, any height</h3>
     <p class="any">Kilimanjaro Safaris, Na'vi River Journey, Wildlife Express Train, Zootopia Better Zoogether, and the walking trails.</p>
   </section>
+  </div>
 </main>
 <footer>Heights are from Disney's <a href="https://disneyworld.disney.go.com/faq/parks/height-requirements/">height requirements page</a>, checked December 19, 2026. Some of the rides he is tall enough for are intense for a three year old, so tall enough does not always mean a good fit.</footer>
 </body>

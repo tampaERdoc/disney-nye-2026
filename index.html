@@ -17,10 +17,10 @@
   header .wrap, main { max-width: 860px; margin: 0 auto; }
   h1 { margin: 0 0 6px; font-size: 1.6rem; line-height: 1.25; }
   header p { margin: 0; opacity: .9; }
-  nav { background: #173b5c; position: sticky; top: 0; z-index: 5; overflow-x: auto; white-space: nowrap; }
-  nav .wrap { max-width: 860px; margin: 0 auto; padding: 0 12px; }
-  nav a { display: inline-block; color: #fff; text-decoration: none; padding: 11px 10px; font-size: .9rem; }
-  nav a:hover, nav a:focus { background: rgba(255,255,255,.14); }
+  nav.sections { background: #21507a; position: sticky; top: 0; z-index: 5; overflow-x: auto; white-space: nowrap; }
+  nav.sections .wrap { max-width: 860px; margin: 0 auto; padding: 0 12px; }
+  nav.sections a { display: inline-block; color: #fff; text-decoration: none; padding: 11px 10px; font-size: .9rem; }
+  nav.sections a:hover, nav.sections a:focus { background: rgba(255,255,255,.14); }
   main { padding: 18px 14px 48px; }
   section { background: var(--card); border: 1px solid var(--line); border-radius: 10px;
     padding: 18px 18px 14px; margin: 0 0 16px; scroll-margin-top: 56px; }
@@ -65,6 +65,23 @@
   @media print { .cform { display:none; } }
   @media (max-width: 560px) { .day { grid-template-columns: 1fr; } h1 { font-size: 1.35rem; } }
   @media print { nav { display: none; } body { background: #fff; } section { break-inside: avoid; } }
+  nav.site { background:#173b5c; }
+  nav.site .wrap { max-width:860px; margin:0 auto; padding:0 12px; display:flex; }
+  nav.site a { display:inline-block; color:#fff; text-decoration:none; padding:12px 14px; font-size:.95rem; }
+  nav.site a.on { background:rgba(255,255,255,.18); font-weight:600; }
+  @media (max-width:560px) { nav.site a { flex:1; text-align:center; padding:13px 6px; } }
+  @media (min-width:900px) {
+    header { padding:34px 28px 28px; }
+    header .wrap, .wrap, main, footer, nav.site .wrap, nav.sections .wrap { max-width:1120px; }
+    h1 { font-size:1.9rem; }
+  }
+  @media (min-width:900px) {
+    main { padding:22px 20px 56px; display:grid; grid-template-columns:1fr 1fr; gap:18px; align-items:start; }
+    main > section { margin:0; }
+    #summary, #daily, #open { grid-column:1 / -1; }
+    #daily .days { display:grid; grid-template-columns:1fr 1fr; gap:0 28px; }
+    .hero { max-height:300px; object-fit:cover; }
+  }
 </style>
 </head>
 <body>
@@ -74,8 +91,9 @@
     <p>Disney's Yacht Club Resort &middot; Tuesday, December 29, 2026 to Friday, January 1, 2027</p>
   </div>
 </header>
-<nav aria-label="Sections"><div class="wrap">
-  <a href="dining.html"><b>Dining vote</b></a><a href="rides.html"><b>BW rides</b></a><a href="#summary">Summary</a><a href="#daily">Daily plan</a><a href="#lightning">Lightning Lane</a><a href="#hotel">Hotel</a><a href="#tickets">Tickets</a><a href="#open">Open items</a>
+<nav class="site" aria-label="Pages"><div class="wrap"><a href="index.html" class="on">Itinerary</a><a href="dining.html">Dining vote</a><a href="rides.html">BW rides</a></div></nav>
+<nav class="sections" aria-label="Sections"><div class="wrap">
+  <a href="#summary">Summary</a><a href="#daily">Daily plan</a><a href="#lightning">Lightning Lane</a><a href="#hotel">Hotel</a><a href="#tickets">Tickets</a><a href="#open">Open items</a>
 </div></nav>
 <main>
 
@@ -128,6 +146,7 @@
 <section id="daily">
   <h2>Daily plan</h2>
   <p>Each ticket covers three park days, and this plan uses all three for everyone by December 31.</p>
+  <div class="days">
   <div class="day"><div class="date">Tue, Dec 29</div><div>
     <p class="plan">Everyone starts at Animal Kingdom. JW and NW then leave to check in at the Yacht Club after 3:00 PM while the others go on to Hollywood Studios. All meet at the Yacht Club for dinner.</p>
     <p class="extra">Uses one ticket day for everyone.</p></div></div>
@@ -139,6 +158,7 @@
     <p class="extra">Magic Kingdom shows Fantasy in the Sky at 6:30 PM and 11:50 PM (<a href="https://www.disneyfoodblog.com/celebrating-new-years-eve-in-disney-world/">guide</a>). EPCOT can stop admitting guests at capacity, so return by late afternoon through the International Gateway. Premier Pass planned at Magic Kingdom.</p></div></div>
   <div class="day"><div class="date">Fri, Jan 1</div><div>
     <p class="plan">Check out before 11:00 AM and depart.</p></div></div>
+  </div>
   <p class="note">Show times come from published guides and should be confirmed in the My Disney Experience app that week.</p>
 </section>
 
