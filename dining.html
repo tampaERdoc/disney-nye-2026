@@ -96,7 +96,6 @@
     <textarea id="comment" placeholder="Anything else, such as a time you prefer or a place to avoid"></textarea>
     <div class="actions">
       <button id="submit" type="button">Submit vote</button>
-      <button id="email" type="button" class="ghost">Email to JW instead</button>
       <button id="copy" type="button" class="ghost">Copy</button>
     </div>
     <p class="status" id="status"></p>
@@ -190,7 +189,6 @@ var DAYS = [
     ]}
    ]}
 ];
-var TO = "jwilson2@usf.edu";
 var picks = {}, current = "d29";   // picks[dayId + "|" + meal] = ordered array of option labels
 function mins(s){ var m=s.match(/(\d+):(\d+) (AM|PM)/); var h=+m[1]%12; if(m[3]==="PM") h+=12; return h*60+ +m[2]; }
 function el(tag, cls, text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
@@ -266,12 +264,6 @@ function ready(){
 }
 document.getElementById("clear").onclick=function(){ picks={}; renderPanel(); renderSummary(); status(""); };
 document.getElementById("review").onclick=function(){ document.getElementById("vote").scrollIntoView({behavior:"smooth"}); };
-document.getElementById("email").onclick=function(){
-  if(!ready()) return;
-  var who=document.getElementById("who").value;
-  window.location.href="mailto:"+TO+"?subject="+encodeURIComponent("Disney dining ranking from "+who)+"&body="+encodeURIComponent(buildText());
-  status("Your email app should open with the ranking filled in. Press send there.");
-};
 var FORM="https://docs.google.com/forms/d/e/1FAIpQLSducdvP8It1JVqkh9RFrpqWESsQt_doEnlaNSyHz3mAsteVrw/formResponse";
 function rankingText(){
   var lines=[];
@@ -293,7 +285,7 @@ document.getElementById("submit").onclick=function(){
     status("Vote recorded. Thank you. You can change your choices and submit again, and the latest one counts.");
     btn.disabled=false;
   },function(){
-    status("The vote could not be sent. Check your connection, or use Email to JW instead.");
+    status("The vote could not be sent. Check your connection and try again, or use Copy and text it.");
     btn.disabled=false;
   });
 };
