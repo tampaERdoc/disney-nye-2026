@@ -56,13 +56,6 @@
   .who span { background:var(--accent); color:#fff; border-radius:999px; padding:3px 11px; font-weight:600; font-size:.9rem; }
   .room p { margin:0; color:var(--muted); font-size:.86rem; }
   @media (max-width: 560px) { .rooms { grid-template-columns:1fr; } }
-  .cform { margin-top:8px; }
-  .cform summary { cursor:pointer; color:var(--accent); font-weight:600; font-size:.92rem; }
-  .cform select, .cform textarea { width:100%; font:inherit; padding:8px 10px; border:1px solid var(--line); border-radius:8px; margin-top:8px; background:#fff; color:var(--ink); }
-  .cform textarea { min-height:80px; resize:vertical; }
-  .cform button { margin-top:8px; border:0; background:var(--accent); color:#fff; padding:9px 14px; border-radius:8px; font:inherit; font-weight:600; cursor:pointer; }
-  .cform .status { color:var(--muted); font-size:.88rem; margin:6px 0 0; }
-  @media print { .cform { display:none; } }
   @media (max-width: 560px) { .day { grid-template-columns: 1fr; } h1 { font-size: 1.35rem; } }
   @media print { nav { display: none; } body { background: #fff; } section { break-inside: avoid; } }
   nav.site { background:#173b5c; }
@@ -259,30 +252,5 @@
 
 </main>
 <footer>Updated December 22, 2026.</footer>
-<script>
-(function(){
-  var TO="jwilson2@usf.edu";
-  function el(t,c,x){ var e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e; }
-  Array.prototype.forEach.call(document.querySelectorAll("#daily .day"), function(day){
-    var date=day.querySelector(".date").textContent, plan=day.querySelector(".plan").textContent;
-    var box=el("details","cform"), sum=el("summary",null,"Comment on this day");
-    var who=el("select"); ["Choose your initials","NW","EPW","NT","JW"].forEach(function(v,i){ var o=el("option",null,v); if(!i) o.value=""; who.appendChild(o); });
-    who.setAttribute("aria-label","Who is commenting on "+date);
-    var ta=el("textarea"); ta.placeholder="Your comment on "+date; ta.setAttribute("aria-label","Comment on "+date);
-    var btn=el("button",null,"Email comment to JW"); btn.type="button";
-    var st=el("p","status","");
-    btn.onclick=function(){
-      var c=ta.value.trim();
-      if(!c){ st.textContent="Write a comment first."; return; }
-      if(!who.value){ st.textContent="Choose your initials first."; return; }
-      var body="Comment from "+who.value+" on "+date+"\n\nPlan\n"+plan+"\n\nComment\n"+c;
-      window.location.href="mailto:"+TO+"?subject="+encodeURIComponent("Disney itinerary comment, "+date+", from "+who.value)+"&body="+encodeURIComponent(body);
-      st.textContent="Your email app should open with the comment filled in. Press send there.";
-    };
-    box.appendChild(sum); box.appendChild(who); box.appendChild(ta); box.appendChild(btn); box.appendChild(st);
-    day.lastElementChild.appendChild(box);
-  });
-})();
-</script>
 </body>
 </html>
