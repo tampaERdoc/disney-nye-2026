@@ -75,10 +75,10 @@
     #daily .days { display:grid; grid-template-columns:1fr 1fr; gap:0 28px; }
     .hero { max-height:300px; object-fit:cover; }
   }
-@media (min-width:900px){main #lightning,main #dining,main #resort{grid-column:1/-1}}
+@media (min-width:900px){main #lightning,main #dining,main #resort,main #passes{grid-column:1/-1}}
 #lightning td:first-child,#lightning td:nth-child(3){white-space:nowrap}
 @media (max-width:640px){#lightning th:nth-child(5),#lightning td:nth-child(5){display:none}#lightning td:first-child,#lightning td:nth-child(3){white-space:normal}#lightning th,#lightning td{padding:8px 6px}#lightning table{min-width:0}}
-#resort li{margin:0 0 10px}
+#resort li,#passes li{margin:0 0 10px}
 .live{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0 10px}
 .live span{color:var(--muted);font-size:.92rem}
 .live a{background:var(--accent-soft);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:.92rem;font-weight:600;text-decoration:none}
@@ -94,7 +94,7 @@
 </header>
 <nav class="site" aria-label="Pages"><div class="wrap"><a href="index.html" class="on">Itinerary</a><a href="dining.html">Dining</a><a href="rides.html">BW rides</a></div></nav>
 <nav class="sections" aria-label="Sections"><div class="wrap">
-  <a href="#summary">Summary</a><a href="#daily">Daily plan</a><a href="#lightning">Lightning Lane</a><a href="#hotel">Hotel</a><a href="#tickets">Tickets</a><a href="#dining">Dining</a><a href="#resort">Around the resort</a><a href="#open">Open items</a>
+  <a href="#summary">Summary</a><a href="#daily">Daily plan</a><a href="#lightning">Lightning Lane</a><a href="#passes">Passes and keys</a><a href="#hotel">Hotel</a><a href="#tickets">Tickets</a><a href="#dining">Dining</a><a href="#resort">Around the resort</a><a href="#open">Open items</a>
 </div></nav>
 <main>
 
@@ -185,7 +185,17 @@
     <tr><td>Thu, Dec 31</td><td>Magic Kingdom</td><td>1:45 to 2:45 PM</td><td>Tomorrowland Speedway</td><td>Multi</td></tr>
     <tr><td>Thu, Dec 31</td><td>Magic Kingdom</td><td>7:35 to 8:35 PM</td><td>Seven Dwarfs Mine Train</td><td>Single</td></tr>
   </table></div>
-  <p>After the first Multi Pass ride of the day is scanned, book another in the app right away and repeat after each ride. BW is 40 inches and cannot ride Guardians (42) or TRON (48), so one adult stays with him.</p>
+  <p>After the first Multi Pass ride of the day is scanned, Wait Magic looks for the next one automatically and texts when it books. Check the app before booking by hand. BW is 40 inches and cannot ride Guardians (42) or TRON (48), so one adult stays with him.</p>
+</section>
+
+<section id="passes">
+  <h2>Phone passes and room keys</h2>
+  <ul>
+    <li><strong>MagicBands are not needed.</strong> A phone pass or a free Key to the World card works for park entry and Lightning Lanes. The Park Hopper is part of each ticket, so the same pass works at every park.</li>
+    <li><strong>Before December 29.</strong> In the My Disney Experience app, open the menu, choose Disney MagicMobile and add the pass to the phone wallet. NW and EPW set up their own. JW sets up his, NT's and BW's.</li>
+    <li><strong>At Animal Kingdom on December 29.</strong> Stop at Guest Relations for a free plastic card for NT, who needs it for Hollywood Studios that afternoon. Get one for BW too if he goes with EPW and NT.</li>
+    <li><strong>Room keys.</strong> Online check-in is complete for both rooms. When the app says the room is ready, go straight there and tap Unlock Door with Bluetooth on. A phone opens only the room its owner is listed on. NT gets a key card at the front desk.</li>
+  </ul>
 </section>
 
 <section id="hotel">
@@ -196,7 +206,7 @@
     <tr><td class="num">619706068591</td><td>JW</td><td>JW, EPW, NT</td><td>$2,472.76</td></tr>
     <tr><td class="num">616761469527</td><td>NW</td><td>NW, BW</td><td>$2,472.76</td></tr>
   </table></div>
-  <p class="note">The guest lists on the reservations differ from the sleeping plan above (Room 1 is JW, NW and BW. Room 2 is EPW and NT). Ask the front desk at check-in to set room keys to match. Disney lists (407) 939-1936 for help with the second reservation.</p>
+  <p class="note">The guest lists on the reservations differ from the sleeping plan above (Room 1 is JW, NW and BW. Room 2 is EPW and NT). JW still needs to be added to NW's reservation, or get a key at the front desk, to open Room 1. Disney lists (407) 939-1936 for help with the second reservation.</p>
 </section>
 
 <section id="tickets">
@@ -216,7 +226,7 @@
 
 <section id="dining">
   <h2>Dining reservations</h2>
-  <p>All three dinners and the Dec 30 breakfast are booked for five guests under JW. Cancel at least 2 hours ahead to avoid a fee of $10 per person.</p>
+  <p>All three dinners and the Dec 30 breakfast are booked under JW with all five guests listed, so NW and EPW can see them in their own Disney apps. Cancel at least 2 hours ahead to avoid a fee of $10 per person.</p>
   <div class="tablewrap"><table>
     <tr><th>Date</th><th>Time</th><th>Restaurant</th><th>Location</th><th>Confirmation</th></tr>
     <tr><td>Tue, Dec 29</td><td>6:30 PM</td><td>Todd English's bluezoo</td><td>Swan and Dolphin</td><td>356353726714</td></tr>
@@ -241,6 +251,8 @@
 <section id="open">
   <h2>Open items</h2>
   <ul class="todo">
+    <li>Set up phone passes for all five before December 29</li>
+    <li>NW checks that the Yacht Club stay shows in her own Disney app</li>
     <li>Ask Disney about BW's Guardians and TRON passes at (407) 939-5277</li>
     
     
