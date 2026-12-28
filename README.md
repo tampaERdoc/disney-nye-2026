@@ -34,6 +34,5 @@ Plain HTML, no build step. A push to `main` updates the live site in a minute or
 
 - Booked the Dec 31 breakfast (row above) on the evening of Dec 27, guaranteed by the
   saved Mastercard ending 4629. The site already shows it in all three places.
-- The scheduled breakfast check for Dec 31 is no longer needed. It was still on when
-  this was written; JW was asked whether to turn it off.
+- The scheduled breakfast check for Dec 31 was turned off on Dec 27 at JW's request.
 - Nothing else on the site is waiting on this booking.
